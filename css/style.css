@@ -1,0 +1,1000 @@
+[hidden] { display: none !important; }
+/* Added this so it keeps elements with the hidden attribute hidden even when a display rule overrides it (my .button was causing problems). Discovered this from "https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/hidden" */
+
+
+/* General styling*/
+
+* {
+    font-family: Montserrat, "Nunito Sans", Merriweather, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid #00808E;
+  outline-offset: 2px;
+}
+
+/* Had to add the above rule because some styling later on override the focus of things like my buttons. I was able to find how to do this using W3Schools outline-offset: https://www.w3schools.com/css/css_outline_offset.asp, but please let me know if there was a better way to do this) */
+
+body {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+h1 { 
+    font-size: 1.5rem; 
+    font-weight: 700;
+    color: #FFFFFF;
+    text-align: left;
+}
+
+h2 { 
+    font-size: 1.25rem; 
+    font-weight: 700;
+    color: #011b33; 
+    margin: 0 0 0.75rem;
+}
+h3 { 
+    font-size: 1.05rem; 
+    margin: 0 0 0.25rem; 
+    padding: 0 0 0.25rem;
+    margin-top: 2rem;
+    color:#00808e;
+}
+
+p { 
+    margin: 0 0 0.75rem;
+}
+
+ul, ol{
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+main li + li {
+    margin-top: 0.5rem;
+}
+
+strong {
+    font-weight: 700;
+}
+
+.skip a {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    padding: 8px;
+    z-index: 1000;
+    color: #00274C;
+    background-color: #FFFFFF;
+}
+
+.skip a:focus {
+    top: 25px;
+}
+
+a {
+  color: #00707c;
+}
+
+a:hover {
+  color: #005485;
+}
+
+/* Header stuff */
+
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "logo toggle"
+    "nav nav"
+    "buttons buttons";
+  align-items: center;
+  padding: 0.75rem 1rem 0.75rem;
+  background-color: #ffffff;
+}
+
+header img {
+  display: block;
+  width: 7rem;
+  height: auto;
+  margin: 0 1rem 0 0;
+}
+
+header > a {
+  grid-area: logo;
+}
+
+/* Mobile burger menu*/
+
+header > button {
+  grid-area: toggle;
+  padding: 0.25rem 0.5rem;
+  background-color: transparent;
+  border: none;
+  color: #005485;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+header > button:focus-visible {
+  outline: 3px solid #00808E;
+  outline-offset: 2px;
+}
+
+header > button::before {
+  content: "\2630";   /* code for hamburger icon */
+}
+
+header > button[aria-expanded="true"]::before {
+  content: "\2715";   /* code for X icon while the menu is open */
+}
+
+/* all of the "content" property hex code values were taken from "https://www.iplocation.net/symbol-codes?page=37" */
+
+header > nav {
+  grid-area: nav;
+  display: none;
+  margin-top: 0.75rem;
+  border-top: 1px solid #c9d6df;
+}
+
+header > nav.is-open {
+  display: block;
+}
+
+header > div {
+  grid-area: buttons;
+  display: none;
+  gap: 0.5rem;
+  padding: 0.75rem 0 1rem;
+}
+
+header > nav.is-open + div {
+  display: flex;
+}
+
+nav ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  color: #005485;
+  text-decoration: none;
+  text-align: left;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 0.5rem;
+  border: 2px solid transparent;
+}
+
+nav a:hover,
+[aria-current] {
+  background-color: #eef4f8;
+  box-shadow: inset 4px 0 0 #00808E; 
+}
+
+/* Box-shadow property was taken and modified from https://www.w3schools.com/css/css3_shadows_box.asp*/
+
+[aria-current] {
+  font-weight: 700;
+}
+
+/* Hero */
+main > section:first-child {
+  position: relative;
+  isolation: isolate;
+  min-height: 13rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: -1rem -1rem 1.5rem;
+  padding: 1rem;
+  background-color: #121212; 
+}
+
+main > section:first-child video, main > section:first-child > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+main > section:first-child p {
+  color: #a8d8e1;
+  margin: 0;
+}
+
+main > section:first-child > div {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.9));
+  margin: -1rem;
+  padding: 1rem;
+}
+
+/* Gradient for background-image made using W3Schools background gradient generator: https://www.w3schools.com/tools/tool_css_gradient.php */
+
+/* Pause/play button*/
+
+main > section:first-child button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  background-image: url("../assets/icons/pause-white.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.75rem;
+  opacity: 0.7;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* JS adds .is-paused while the video is paused, so the button shows the play icon */
+main > section:first-child button.is-paused {
+  background-image: url("../assets/icons/play-white.svg");
+}
+
+main > section:first-child button:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+  opacity: 1;
+}
+
+main > section:first-child button:focus {
+  border: none;
+}
+
+main > section:first-child button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  opacity: 1;
+}
+/*All icons in the assests folder (svgs) were downloaded from feathericons.com which has open source icons.*/ 
+
+/* Main content */
+
+main {
+    padding: 1rem;
+}
+
+main > section {
+    margin-bottom: 1.5rem;
+}
+
+main img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 1rem;
+}
+
+hr {
+  border: none;
+  height: 2px;
+  background-color: #609eab; 
+  width: 3rem; 
+  margin-top: 0;
+  margin-left: 0;
+}
+
+/* Buttons! 
+Code taken and modified from W3Schools: https://www.w3schools.com/css/css3_buttons.asp */
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  background-color: #005485;
+  color: #ffffff;
+  border: 2px solid #005485;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #00274C;
+  border-color: #00274C;
+  color: #ffffff;
+}
+
+.button-outline {
+  background-color: transparent;
+  color: #005485;
+}
+
+.button-outline:hover {
+  background-color: #005485;
+  border-color: #005485;
+  color: #ffffff;
+}
+
+.center {
+  text-align: center;
+}
+
+header > div a {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid #005485;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #005485;
+}
+
+header > div a:first-child {
+  background-color: #005485;
+  color: #ffffff;
+}
+
+header > div a:hover {
+  background-color: #00274C;
+  border-color: #00274C;
+  color: #ffffff;
+}
+
+/* end buttons ^ */
+
+.advantage ul, .experience ul, .publications ol {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.advantage li, .experience li, .publications li {
+  margin: 0;
+  padding: 1rem;
+  background-color: #eef4f8;
+  border-left: 4px solid #609eab;
+  border-radius: 6px;
+}
+
+.advantage h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: #00808e;
+}
+
+.advantage p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.process ul {
+  padding: 0 0 0 1rem;
+  border-left: 3px solid #609eab;
+  list-style: none;
+}
+
+.process li + li {
+  margin-top: 1.5rem;
+}
+
+.process h3 {
+  margin-top: 0;
+}
+
+.tech, .band {
+  margin: 0 -1rem 1.5rem;
+  padding: 1.5rem 1rem;
+  background-color: #011b33;
+  color: #ffffff;
+}
+
+.tech h2, .band h2 {
+  color: #ffffff;
+}
+
+.tech img {
+  width: 75%;
+  margin: 1rem 0;
+}
+
+.tech p:first-of-type, .band p:first-of-type {
+  font-size: 1.1rem;
+}
+
+.tech strong {
+  color: #fc8857;
+}
+
+.tech .button {
+  background-color: #fc8857;
+  border-color: #fc8857;
+  color: #011b33;
+}
+
+.tech .button:hover {
+  background-color: #ff9d73;
+  border-color: #ff9d73;
+}
+
+.team > ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.team > ul > li {
+  margin: 0;
+  background-color: #ffffff;
+  border: 1px solid #c9d6df;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.team > ul > li:hover,
+.team > ul > li:focus-within {
+  border: 1px solid #609eab;
+  outline: 3px solid #609eab;
+  box-shadow: 0 4px 12px rgba(0, 39, 76, 0.3);
+}
+
+.team > ul > li:focus-within {
+  outline-color: #00808E;
+}
+
+.team > ul > li > a:focus-visible {
+  outline: none;
+}
+
+.team > ul > li > a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.team img {
+  margin: 0;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+}
+
+.team h3 {
+  margin: 0.75rem 0 0;
+  padding: 0 0.75rem;
+  font-size: 1rem;
+}
+
+.team li p {
+  margin: 0;
+  padding: 0 0.75rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.team li li {
+  margin: 0;
+  font-size: 0.75rem;
+  overflow-wrap: break-word;
+}
+
+.team li ul {
+  padding: 0 0.75rem 0.75rem;
+  list-style: none;
+}
+
+.team li li a,
+.contact a {
+  color: #005485;
+}
+
+.contact {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0 -1rem -1rem;
+  padding: 1.5rem 1rem;
+  background-color: #eef4f8;
+}
+
+.contact ul {
+  padding: 0;
+  list-style: none;
+}
+
+.contact address {
+  font-style: normal;
+}
+
+.contact form, #apply form {
+  padding: 1rem;
+  background-color: #cfd9df;
+  border-radius: 8px;
+}
+
+.contact label, #apply label {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.contact input, .contact textarea, .contact select, #apply input, #apply select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #7d8f9c;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.contact form .button, #apply form .button {
+  margin-top: 1rem;
+}
+
+.contact form p {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+}
+
+/* Footer section */
+
+footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 0;
+  padding: 1.5rem 1rem;
+  background-color: #011b33;
+  color: #FFFFFF;
+}
+
+footer p,
+footer address {
+  margin: 0;
+  font-size: 0.8rem;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+/* Used W3Schools CSS filter (https://www.w3schools.com/cssref/css3_pr_filter.php) to turn the logo into a white version so it shows up on the navy background. */
+footer img {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  width: 9rem;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+footer address {
+  grid-column: 2;
+  grid-row: 1;
+  padding-left: 1rem;
+}
+
+footer address p {
+  margin-bottom: 0.5rem;
+}
+
+footer > p:first-of-type { 
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+footer > p:nth-of-type(2), footer > p:last-of-type {
+  padding-top: 1rem;
+  border-top: 1px solid #3d6a94;
+}
+
+footer > p:nth-of-type(2) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+footer > p:last-of-type {
+  grid-column: 2;
+  grid-row: 3;
+  text-align: right;
+}
+
+footer a {
+  color: #30aab7;
+  text-decoration: underline;
+}
+
+footer a:hover, footer a:focus {
+  color: #62c9d5;
+  text-decoration: none;
+}
+/* About page */
+
+main > section:first-child p {
+  font-size: 0.85rem;
+  letter-spacing: 0.2rem;
+  text-transform: uppercase;
+}
+
+main > section:first-child h1 {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  margin: 0.25rem 0 0.75rem;
+}
+
+main > section:first-child hr {
+  margin-bottom: 0;
+}
+
+.split {
+  display: grid;
+  gap: 1.5rem;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.split .band {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  border-radius: 8px;
+}
+
+.checklist ul {
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  margin: 0 0 0.5rem;
+  padding-left: 1.5rem;
+  text-indent: -1.5rem; 
+}
+
+.checklist li::before {
+  content: "\2713  ";
+  color: #005485;
+  font-weight: 700;
+}
+
+.agreements > ul, .openings > ul {
+  padding: 0;
+  list-style: none;
+}
+
+.agreements > ul > li, .openings > ul > li {
+  margin-bottom: 0.75rem;
+}
+
+details {
+  border: 2px solid #c9d6df;
+  border-radius: 8px;
+  background-color: #ffffff;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+  /* Code taken and modified from CSS Transitions page: https://www.w3schools.com/css/css3_transitions.asp */
+
+details:hover {
+  border-color: #609eab;
+  box-shadow: 0 4px 10px rgba(0, 39, 76, 0.2);
+}
+
+details[open] {
+  border-color: #005485;
+}
+
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #011b33;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;   /* This code taken from https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary. I was having an issue with safari not removing the disclosure triangles and this seemed to fix it. */
+}
+
+summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #005485;
+}
+
+details[open] summary {
+  background-color: #005485;
+  color: #ffffff;
+  border-radius: 6px 6px 0 0;
+}
+
+details[open] summary::after {
+  content: "\2212";
+  color: #ffffff;
+}
+
+summary:focus-visible {
+  outline: 3px solid #00808E;
+  outline-offset: -6px;
+}
+
+/* Next chunk is for padding and a fade-in when opened. Looked up how to do it on W3Schools CSS Animations (https://www.w3schools.com/css/css3_animations.asp)*/
+
+details > p, details > ul, details > .center {
+  margin: 1rem;
+}
+
+details[open] > p, details[open] > ul, details[open] > .center {
+  animation: reveal 0.4s;
+}
+
+@keyframes reveal {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+details > ul {
+  columns: 2;
+  column-gap: 1.5rem;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+}
+
+details > ul li {
+  break-inside: avoid; /*Looked up how to use this property at https://www.w3schools.com/cssref/pr_break-inside.php */
+  margin-bottom: 0.4rem;
+}
+
+#toggle-all {
+  display: block;
+  margin: 0 0 1rem auto;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+}
+
+/* Careers page */
+
+#apply {
+  margin: 0 -1rem -1rem;
+  padding: 1.5rem 1rem;
+  background-color: #eef4f8;
+}
+
+#apply form {
+  max-width: 40rem;
+}
+
+#apply fieldset {
+  margin: 1rem 0 0;
+  padding: 0 1rem 1rem;
+  border: 1px solid #7d8f9c;
+  border-radius: 6px;
+}
+
+#apply legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+}
+
+#apply fieldset p {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+}
+
+.split > img {
+  margin: 0;
+  border-radius: 8px;
+}
+
+/* Publications page */
+
+.publications time {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #00808e;
+}
+
+.publications h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.publications p {
+  font-size: 0.9rem;
+}
+
+.publications article > p + p:last-child {
+  font-style: italic;
+  color: #3d5566;
+}
+
+.publications article > :last-child {
+  margin-bottom: 0;
+}
+
+.publications a {
+  display: inline-block;
+  font-weight: 700;
+  color: #005485;
+  text-decoration: none;
+}
+
+.publications a::after {
+  content: "\2192";
+}
+
+.publications a:hover {
+  text-decoration: underline;
+}
+
+.publications li {
+  transition: box-shadow 0.3s;
+}
+
+.publications li:hover {
+  box-shadow: 0 4px 10px rgba(0, 39, 76, 0.2);
+}
+
+
+/* SVG Icons (again, taken from feathericons.com) */
+
+/* I know this section looks kind of a mess, but basically it's so a small SVG shows up before each email, phone, and address. I used the following W3Schools sections to figure out how to do it: CSS Attribute Selectors ([href^="mailto:"]), CSS Backgrounds (background-image, background-size), CSS Pseudo-elements. Only links that are directly inside a list item (contact + team cards) or in the footer get an icon, so the email links inside paragraphs on the careers page stay plain. */
+
+li > a[href^="mailto:"]::before, li > a[href^="tel:"]::before, .contact address::before, footer a[href^="mailto:"]::before, footer a[href^="tel:"]::before, footer address p:first-of-type::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.5rem;
+  vertical-align: -0.2em;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+li > a[href^="mailto:"]::before { 
+  background-image: url("../assets/icons/mail-blue.svg"); 
+}
+
+li > a[href^="tel:"]::before { 
+  background-image: url("../assets/icons/phone-blue.svg");
+}
+
+.contact address::before {
+  background-image: url("../assets/icons/pin-blue.svg");
+}
+
+footer a[href^="mailto:"]::before {
+   background-image: url("../assets/icons/mail-teal.svg");
+}
+
+footer a[href^="tel:"]::before {
+  background-image: url("../assets/icons/phone-teal.svg");
+}
+
+footer address p:first-of-type::before {
+   background-image: url("../assets/icons/pin-teal.svg");
+}
+
+.contact address, footer address p:first-of-type {
+  padding-left: 1.6rem;
+  text-indent: -1.6rem;
+}
+
+
+/* TABLET VIEW */
+
+@media (min-width: 800px) {
+
+  header {
+    grid-template-areas: "logo nav buttons";
+    grid-template-columns: auto 1fr auto;
+  }
+
+  header > button {
+    display: none;
+  }
+
+  header > nav {
+    display: block;
+    margin-top: 0;
+    border-top: none;
+  }
+
+  header > div {
+    display: flex;
+    padding: 0;
+  }
+
+  nav ul {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+  }
+
+  nav a {
+    padding: 0.5rem 0.1rem;
+    text-align: center;
+  }
+
+  nav a:hover,
+  [aria-current] {
+    background-color: transparent;
+    box-shadow: none;
+    border-bottom-color: #00808E;
+  }
+
+  [aria-current]:hover {
+    background-color: #eaeaea;
+    border-radius: 6px 6px 0 0;
+  }
+
+  header > div a {
+    flex: none;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .advantage ul, .experience ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .checklist ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  main > section:first-child h1 {
+    font-size: 3rem;
+  }
+
+  .team > ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .contact, .split {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .split {
+    align-items: start;
+  }
+
+  footer > p:first-of-type {
+    max-width: 40rem;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
