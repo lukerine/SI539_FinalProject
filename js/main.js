@@ -81,7 +81,7 @@ const toggleAll = document.getElementById('toggle-all');
 
 if (toggleAll) {
   const allDetails = document.querySelectorAll('.agreements details');
-  toggleAll.hidden = false;   // only shown when JavaScript is running
+  toggleAll.hidden = false;
 
   toggleAll.addEventListener('click', () => {
     const anyClosed = Array.from(allDetails).some(d => !d.open);

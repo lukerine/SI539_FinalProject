@@ -13,7 +13,7 @@
   outline-offset: 2px;
 }
 
-/* Had to add the above rule because some styling later on override the focus of things like my buttons. I was able to find how to do this using W3Schools outline-offset: https://www.w3schools.com/css/css_outline_offset.asp, but please let me know if there was a better way to do this) */
+/* Had to add the above rule because some styling later on override the focus of things like my buttons. I was able to find how to do this using W3Schools outline-offset: https://www.w3schools.com/css/css_outline_offset.asp. (but please let me know if there was a better way to do this) */
 
 body {
     font-size: 1rem;
